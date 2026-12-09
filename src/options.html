@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-title-key="optionsPageTitle">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1 data-i18n="extensionName"></h1>
+    <p class="intro" data-i18n="optionsIntro"></p>
+
+    <form id="settings-form">
+      <label for="reference-ip" data-i18n="referenceIpLabel"></label>
+      <input id="reference-ip" type="text" inputmode="url" autocomplete="off"
+        data-i18n-placeholder="referenceIpPlaceholder">
+      <p class="hint" data-i18n="referenceIpHint"></p>
+
+      <label for="interval" data-i18n="checkIntervalLabel"></label>
+      <input id="interval" type="number" step="1" required>
+      <p class="hint" data-i18n="checkIntervalHint"></p>
+
+      <div class="checkbox-setting">
+        <input id="check-on-startup" type="checkbox">
+        <label for="check-on-startup" data-i18n="checkOnBrowserStartup"></label>
+      </div>
+      <p class="hint checkbox-hint" data-i18n="checkOnBrowserStartupHint"></p>
+
+      <div class="checkbox-setting">
+        <input id="invert-status-colors" type="checkbox">
+        <label for="invert-status-colors" data-i18n="invertStatusColorsLabel"></label>
+      </div>
+      <p class="hint checkbox-hint" data-i18n="invertStatusColorsHint"></p>
+
+      <div class="actions">
+        <button type="submit" data-i18n="saveSettings"></button>
+        <span id="saved" role="status" aria-live="polite"></span>
+      </div>
+      <p id="error" role="alert"></p>
+    </form>
+  </main>
+  <script src="config.js"></script>
+  <script src="core.js"></script>
+  <script src="i18n.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+{
+  "extensionName": {
+    "message": "IP Match",
+    "description": "The extension name."
+  },
+  "extensionDescription": {
+    "message": "Check whether your public IP matches a reference address. View and copy IPv4 and IPv6.",
+    "description": "The extension description shown by the browser."
+  },
+  "popupTitle": {
+    "message": "IP Match",
+    "description": "The popup document title."
+  },
+  "optionsPageTitle": {
+    "message": "IP Match Settings",
+    "description": "The settings page document title."
+  },
+  "settings": {
+    "message": "Settings",
+    "description": "Button label to open extension settings."
+  },
+  "refresh": {
+    "message": "Refresh",
+    "description": "Button label to manually check the current IP addresses."
+  },
+  "refreshing": {
+    "message": "Refreshing…",
+    "description": "Button label while the IP addresses are being checked."
+  },
+  "referenceIpMatched": {
+    "message": "Reference IP matched",
+    "description": "Status shown when a current IP address matches the reference IP."
+  },
+  "referenceIpDoesntMatch": {
+    "message": "Reference IP doesn't match",
+    "description": "Status shown when no retrieved IP address matches the reference IP."
+  },
+  "noReferenceIpConfigured": {
+    "message": "No reference IP configured",
+    "description": "Status shown when the user has not configured a reference IP address."
+  },
+  "notCheckedYet": {
+    "message": "Not checked yet",
+    "description": "Compact status shown before an IP lookup has been attempted."
+  },
+  "networkError": {
+    "message": "Network error",
+    "description": "Compact status shown when an IP lookup has failed."
+  },
+  "notCheckedTooltip": {
+    "message": "No request has been made yet.",
+    "description": "Tooltip explaining the not-checked-yet address state."
+  },
+  "networkErrorTooltip": {
+    "message": "The network request failed.",
+    "description": "Tooltip explaining the network-error address state."
+  },
+  "ipv6NotAvailable": {
+    "message": "N/A",
+    "description": "Compact status shown when an IPv6 address could not be retrieved."
+  },
+  "ipv6UnavailableTooltip": {
+    "message": "An IPv6 address could not be retrieved. Your network may not support IPv6.",
+    "description": "Tooltip explaining that IPv6 may not be available on the current network."
+  },
+  "copyIpv4Title": {
+    "message": "Copy IPv4",
+    "description": "Tooltip for the IPv4 copy button."
+  },
+  "copyIpv6Title": {
+    "message": "Copy IPv6",
+    "description": "Tooltip for the IPv6 copy button."
+  },
+  "copyIpv4Aria": {
+    "message": "Copy IPv4 address",
+    "description": "Accessible label for the IPv4 copy button."
+  },
+  "copyIpv6Aria": {
+    "message": "Copy IPv6 address",
+    "description": "Accessible label for the IPv6 copy button."
+  },
+  "ipv4Copied": {
+    "message": "IPv4 copied",
+    "description": "Temporary confirmation after copying an IPv4 address."
+  },
+  "ipv6Copied": {
+    "message": "IPv6 copied",
+    "description": "Temporary confirmation after copying an IPv6 address."
+  },
+  "couldNotCopyAddress": {
+    "message": "Could not copy address",
+    "description": "Error shown when an IP address cannot be copied."
+  },
+  "couldNotRefresh": {
+    "message": "Could not refresh IP addresses",
+    "description": "Error shown when a manual IP refresh cannot be started or completed."
+  },
+  "lastChecked": {
+    "message": "Last checked",
+    "description": "Label for the timestamp of the most recent IP check."
+  },
+  "ipv4Label": {
+    "message": "IPv4",
+    "description": "Label identifying the IPv4 address row."
+  },
+  "ipv6Label": {
+    "message": "IPv6",
+    "description": "Label identifying the IPv6 address row."
+  },
+  "today": {
+    "message": "Today",
+    "description": "Date label for a check performed today."
+  },
+  "yesterday": {
+    "message": "Yesterday",
+    "description": "Date label for a check performed yesterday."
+  },
+  "optionsIntro": {
+    "message": "Enter the IP address you want to compare against.",
+    "description": "Introductory text on the settings page."
+  },
+  "referenceIpLabel": {
+    "message": "IP address to compare",
+    "description": "Label for the reference IP input."
+  },
+  "referenceIpPlaceholder": {
+    "message": "IPv4 or IPv6 address",
+    "description": "Placeholder for the reference IP input."
+  },
+  "referenceIpHint": {
+    "message": "The indicator reflects whether this reference IP matches the current IP address. By default, a match is green and a mismatch is red. Use the color setting below to reverse this.",
+    "description": "Explanation of how the reference IP comparison works."
+  },
+  "checkIntervalLabel": {
+    "message": "Check interval (seconds)",
+    "description": "Label for the periodic check interval setting."
+  },
+  "checkIntervalHint": {
+    "message": "Range: 0–86400 seconds. Set to 0 to disable periodic automatic checks. Non-zero values below 30 seconds are scheduled at 30 seconds because browser alarms have a 30-second minimum. Startup checks are controlled separately below. Use Refresh to check manually.",
+    "description": "Explains the allowed interval range and the effect of setting it to zero."
+  },
+  "checkOnBrowserStartup": {
+    "message": "Check IP addresses when the browser starts",
+    "description": "Checkbox that enables a one-time IP check on browser startup."
+  },
+  "checkOnBrowserStartupHint": {
+    "message": "When enabled, checks once each time the browser starts, regardless of the periodic interval.",
+    "description": "Explains the independent browser-startup check setting."
+  },
+  "saveSettings": {
+    "message": "Save settings",
+    "description": "Button label to save extension settings."
+  },
+  "settingsSaved": {
+    "message": "Settings saved.",
+    "description": "Confirmation shown after settings are saved."
+  },
+  "invalidReferenceIp": {
+    "message": "Enter a valid IPv4 or IPv6 address, or leave the field empty.",
+    "description": "Validation error shown when the reference IP input is invalid."
+  },
+  "invalidCheckInterval": {
+    "message": "Interval must be a whole number between 0 and 86400 seconds.",
+    "description": "Validation error shown when the check interval is outside the allowed range or not an integer."
+  },
+  "checkedToday": {
+    "message": "$date$, $time$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      },
+      "time": {
+        "content": "$2"
+      }
+    },
+    "description": "Timestamp format for a check performed today."
+  },
+  "checkedYesterday": {
+    "message": "$date$, $time$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      },
+      "time": {
+        "content": "$2"
+      }
+    },
+    "description": "Timestamp format for a check performed yesterday."
+  },
+  "checkedOnDate": {
+    "message": "$date$, $time$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      },
+      "time": {
+        "content": "$2"
+      }
+    },
+    "description": "Timestamp format for a check performed on another date."
+  },
+  "invertStatusColorsLabel": {
+    "message": "Invert status colors",
+    "description": "Switch the green and red meanings for the reference IP comparison."
+  },
+  "invertStatusColorsHint": {
+    "message": "When enabled, green means the current IP does not match your reference IP, and red means it does. This makes it easy to spot when the browser is using a different IP address than the one you specified."
+  }
+}

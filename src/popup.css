@@ -1,0 +1,214 @@
+* { box-sizing: border-box; }
+
+/* Match the compact 1.0.0 popup dimensions while keeping the 1.1.0 layout. */
+body {
+  position: relative;
+  width: 300px;
+  height: 235px;
+  margin: 0;
+  padding: 14px;
+  color: #202124;
+  background: #fff;
+  font: 13px/1.4 system-ui, sans-serif;
+}
+
+/* The browser popup itself is the white surface; do not draw an inset card. */
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid #e8eaed;
+}
+
+.status-line {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+}
+
+.status-line strong {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Solid status indicators, as in the original design. */
+.dot {
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border: 0;
+  border-radius: 50%;
+  background: #888;
+  box-shadow: none;
+}
+.dot.green { background: #16834a; }
+.dot.red { background: #d93025; }
+.dot.neutral { background: #888; }
+
+button { cursor: pointer; }
+button:focus-visible {
+  outline: 2px solid #5b9cff;
+  outline-offset: 2px;
+}
+
+#settings,
+#refresh {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #555;
+  font: inherit;
+}
+
+#settings {
+  padding: 3px 0 3px 4px;
+  font-size: 11px;
+}
+#settings:hover,
+#refresh:hover:not(:disabled) { color: #202124; }
+#settings svg,
+#refresh svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.address {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e8eaed;
+}
+.address > div { min-width: 0; }
+.label {
+  display: block;
+  margin-bottom: 3px;
+  color: #666;
+  font-size: 11px;
+}
+code {
+  overflow-wrap: anywhere;
+  color: #111;
+  font: 12px/1.4 ui-monospace, monospace;
+}
+
+.copy {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #555;
+}
+.copy:hover:not(:disabled) { background: #f1f3f4; }
+.copy:disabled {
+  cursor: default;
+  opacity: .35;
+}
+.copy svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+
+.bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0 0;
+}
+
+#refresh {
+  min-height: 30px;
+  margin-left: -3px;
+  padding: 4px 3px;
+  color: #111;
+  font-size: 13px;
+  font-weight: 600;
+}
+#refresh:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+#refresh.is-loading svg { animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.last-checked {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  min-width: 0;
+  color: #333;
+  text-align: right;
+}
+.last-checked-label {
+  color: #666;
+  font-size: 11px;
+}
+#checked {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* Feedback floats over the popup instead of participating in its layout. */
+#message {
+  position: absolute;
+  z-index: 2;
+  display: none;
+  max-width: calc(100% - 8px);
+  margin: 0;
+  padding: 5px 8px;
+  border: 1px solid #dadce0;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 14%);
+  color: #16834a;
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#message.is-visible { display: block; }
+#message.is-error { color: #d93025; }
+
+code.address-state-unchecked,
+code.address-state-unavailable { color: #70757a; }
+code.address-state-error { color: #b3261e; }

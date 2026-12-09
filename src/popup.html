@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-title-key="popupTitle">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="panel">
+    <header class="topbar">
+      <div class="status-line">
+        <span id="status-dot" class="dot" aria-hidden="true"></span>
+        <strong id="status-text" aria-live="polite"></strong>
+      </div>
+      <button id="settings" type="button" data-i18n-title="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h9M17 18h3"></path>
+          <circle cx="15" cy="6" r="2"></circle>
+          <circle cx="9" cy="12" r="2"></circle>
+          <circle cx="15" cy="18" r="2"></circle>
+        </svg>
+        <span data-i18n="settings"></span>
+      </button>
+    </header>
+
+    <section class="address">
+      <div>
+        <span class="label" data-i18n="ipv4Label"></span>
+        <code id="ipv4" aria-live="polite"></code>
+      </div>
+      <button class="copy" data-copy="ipv4" type="button"
+        data-i18n-title="copyIpv4Title" data-i18n-aria-label="copyIpv4Aria" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
+      </button>
+    </section>
+
+    <section class="address">
+      <div>
+        <span class="label" data-i18n="ipv6Label"></span>
+        <code id="ipv6" aria-live="polite"></code>
+      </div>
+      <button class="copy" data-copy="ipv6" type="button"
+        data-i18n-title="copyIpv6Title" data-i18n-aria-label="copyIpv6Aria" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
+      </button>
+    </section>
+
+    <footer class="bottom-bar">
+      <button id="refresh" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"></path></svg>
+        <span id="refresh-label" data-i18n="refresh"></span>
+      </button>
+      <div class="last-checked">
+        <span class="last-checked-label" data-i18n="lastChecked"></span>
+        <time id="checked"></time>
+      </div>
+    </footer>
+    <div id="message" role="status" aria-live="polite"></div>
+  </main>
+  <script src="config.js"></script>
+  <script src="core.js"></script>
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

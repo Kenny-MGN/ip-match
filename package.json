@@ -1,0 +1,14 @@
+{
+  "name": "ip-match",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Cross-browser WebExtension for checking public IP addresses against a reference IP.",
+  "type": "module",
+  "scripts": {
+    "build:firefox": "node scripts/build.mjs firefox",
+    "build:chromium": "node scripts/build.mjs chromium",
+    "build:all": "node scripts/build.mjs all",
+    "test": "node --test",
+    "check": "npm test && npm run build:all"
+  }
+}

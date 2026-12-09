@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extensionName__",
+  "description": "__MSG_extensionDescription__",
+  "default_locale": "en",
+  "permissions": [
+    "storage",
+    "alarms",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://api.ipify.org/*",
+    "https://api6.ipify.org/*"
+  ],
+  "action": {
+    "default_title": "__MSG_extensionName__",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/toolbar-ip-neutral-16.png",
+      "32": "icons/toolbar-ip-neutral-32.png",
+      "48": "icons/toolbar-ip-neutral-48.png",
+      "64": "icons/toolbar-ip-neutral-64.png",
+      "96": "icons/toolbar-ip-neutral-96.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "32": "icons/extension-ip-green-32.png",
+    "48": "icons/extension-ip-green-48.png",
+    "128": "icons/extension-ip-green-128.png"
+  },
+  "homepage_url": "https://github.com/Kenny-MGN/ip-match",
+  "background": {
+    "scripts": [
+      "config.js",
+      "core.js",
+      "background.js"
+    ]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ip-match@kenny-mgn.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}
