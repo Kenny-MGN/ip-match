@@ -74,20 +74,22 @@ For Chrome, open `chrome://extensions`, enable Developer mode, select Load unpac
 ## Release process
 
 1. Update `version` in `package.json`.
-2. Commit the changes.
+2. Commit and push the changes to `main`.
 3. Create and push a matching semantic-version tag, for example `1.2.0`.
-4. GitHub Actions runs tests, builds both browser packages, and creates a **draft** GitHub Release with both ZIP files attached.
-5. Review the draft and publish it. Upload the Firefox ZIP to AMO and the Chromium ZIP to the Chrome Web Store separately.
+4. GitHub Actions runs tests and builds both browser packages. It creates a **draft** GitHub Release with both ZIP files attached. If a Release for that tag already exists, the workflow uploads or replaces the ZIP assets instead.
+5. Review the draft (or updated Release) and publish it if it is still a draft. Upload the Firefox ZIP to AMO and the Chromium ZIP to the Chrome Web Store separately.
 
 Example:
 
 ```bash
 git add .
 git commit -m "Prepare 1.2.0"
-git tag -a 1.2.0 -m "Release 1.2.0"
 git push origin main
+git tag -a 1.2.0 -m "Release 1.2.0"
 git push origin 1.2.0
 ```
+
+To rebuild an existing tag or repair a Release whose browser ZIPs are missing, open **Actions → Release → Run workflow**, select the default branch, and enter the existing tag (for example, `1.1.0`). The workflow checks out that tag, rebuilds both packages, and uploads them to the existing Release. It does not move or recreate the Git tag.
 
 ## Localization
 
