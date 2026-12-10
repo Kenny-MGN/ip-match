@@ -98,3 +98,7 @@ All user-facing strings are stored in the standard WebExtensions `_locales` form
 ## Privacy
 
 The extension requests public IP addresses from ipify. It does not collect or transmit the user's reference IP or settings to a project-controlled server. See [PRIVACY.md](PRIVACY.md).
+
+## About version 1.0.0
+
+The original Firefox-only implementation is preserved in the [ip-match-firefox](https://github.com/Kenny-MGN/ip-match-firefox) repository as a read-only archive.
